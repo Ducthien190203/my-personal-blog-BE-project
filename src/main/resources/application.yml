@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: my-personal-blog-api
+  profiles:
+    default: dev
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: concho190203@gmail.com
+    password: ${SPRING_MAIL_PASSWORD}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+  mvc:
+    throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+  jpa:
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+logging:
+  level:
+    root: INFO
+    org.springframework.security: DEBUG
+    com.blog.api: DEBUG
+    org.springframework.web: INFO
+  file:
+    name: logs/application.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+
+app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173,https://myblog.site}
+    allowed-methods:
+      - GET
+      - POST
+      - PUT
+      - PATCH
+      - DELETE
+      - OPTIONS
+    allowed-headers:
+      - '*'
+    allow-credentials: true
+  security:
+    jwt:
+      secret: ${APP_JWT_SECRET:change-me-in-prod-please-32bytes-minimum}
+      issuer: my-personal-blog-api
+      expiration-seconds: 3600
+      refresh-expiration-seconds: ${APP_JWT_REFRESH_EXPIRATION_SECONDS:1209600}
+    refresh:
+      cookie-name: ${APP_REFRESH_COOKIE_NAME:refreshToken}
+      cookie-secure: ${APP_REFRESH_COOKIE_SECURE:false}
+      cookie-path: ${APP_REFRESH_COOKIE_PATH:/api/auth}
+      same-site: ${APP_REFRESH_COOKIE_SAMESITE:Lax}
+  upload:
+    upload-dir: ${APP_UPLOAD_DIR:/home/ducthien/Downloads/compare/my-personal-blog-BE-project/uploads/images}

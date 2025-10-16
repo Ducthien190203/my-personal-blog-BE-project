@@ -1,0 +1,1 @@
+ALTER TABLE site_settings ADD COLUMN login_secret VARCHAR(255) DEFAULT NULL;
