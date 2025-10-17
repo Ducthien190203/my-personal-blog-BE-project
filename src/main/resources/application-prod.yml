@@ -1,7 +1,8 @@
 spring:
   datasource:
-    # The full Railway/PlanetScale connection string should be provided via the BLOG_DB_URL environment variable
-    url: ${BLOG_DB_URL}
+    url: jdbc:mysql://${MYSQLHOST}:${MYSQLPORT}/${MYSQLDATABASE}?useSSL=true&requireSSL=true&serverTimezone=UTC
+    username: ${MYSQLUSER}
+    password: ${MYSQLPASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: ${BLOG_DB_POOL_SIZE:10}
