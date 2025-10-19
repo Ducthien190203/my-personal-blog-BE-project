@@ -47,6 +47,9 @@ app:
     allow-credentials: true
 
 management:
+  health:
+    mail:
+      enabled: false
   endpoint:
     health:
       show-details: when_authorized
