@@ -3,14 +3,6 @@ spring:
     name: my-personal-blog-api
   profiles:
     default: dev
-  mail:
-    host: smtp.gmail.com
-    port: 587
-    username: concho190203@gmail.com
-    password: ${SPRING_MAIL_PASSWORD}
-    properties:
-      mail.smtp.auth: true
-      mail.smtp.starttls.enable: true
   mvc:
     throw-exception-if-no-handler-found: true
   web:
@@ -54,6 +46,7 @@ management:
       show-details: when_authorized
 
 app:
+  frontend-base-url: ${APP_FRONTEND_BASE_URL:http://localhost:5173}
   cors:
     allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173,https://myblog.site}
     allowed-methods:
@@ -77,5 +70,9 @@ app:
       cookie-secure: ${APP_REFRESH_COOKIE_SECURE:false}
       cookie-path: ${APP_REFRESH_COOKIE_PATH:/api/auth}
       same-site: ${APP_REFRESH_COOKIE_SAMESITE:Lax}
+  email:
+    from-address: ${APP_EMAIL_FROM:no-reply@myblog.site}
+    sendgrid:
+      api-key: ${SENDGRID_API_KEY:}
   upload:
     upload-dir: ${APP_UPLOAD_DIR:/home/ducthien/Downloads/compare/my-personal-blog-BE-project/uploads/images}
