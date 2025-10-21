@@ -16,6 +16,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.util.UriComponentsBuilder;
+import org.thymeleaf.context.Context;
+import org.thymeleaf.TemplateEngine;
 
 @Service
 @RequiredArgsConstructor
@@ -23,6 +25,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 public class EmailServiceImpl implements EmailService {
 
     private final AppProperties appProperties;
+    private final TemplateEngine templateEngine;
 
     @Value("${app.email.sendgrid.api-key}")
     private String sendGridApiKey;
@@ -53,10 +56,15 @@ public class EmailServiceImpl implements EmailService {
                 .build()
                 .toUriString();
 
+        Context context = new Context();
+        context.setVariable("resetUrl", resetUrl);
+
+        String htmlContent = templateEngine.process("email/password-reset", context);
+
         Email from = new Email(fromAddress);
         Email toEmail = new Email(to);
         String subject = "Password Reset Request";
-        Content content = new Content("text/plain", "To reset your password, click the link below:\n" + resetUrl);
+        Content content = new Content("text/html", htmlContent);
         Mail mail = new Mail(from, subject, toEmail, content);
 
         Request request = new Request();
