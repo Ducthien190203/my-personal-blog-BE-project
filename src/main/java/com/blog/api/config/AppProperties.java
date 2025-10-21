@@ -23,6 +23,16 @@ public class AppProperties {
         return upload;
     }
 
+    private String frontendBaseUrl;
+
+    public String getFrontendBaseUrl() {
+        return frontendBaseUrl;
+    }
+
+    public void setFrontendBaseUrl(String frontendBaseUrl) {
+        this.frontendBaseUrl = frontendBaseUrl;
+    }
+
     public static class Cors {
         private List<String> allowedOrigins = new ArrayList<>();
         private List<String> allowedMethods = new ArrayList<>();

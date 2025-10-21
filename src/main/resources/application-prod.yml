@@ -45,6 +45,7 @@ app:
     allowed-headers:
       - '*'
     allow-credentials: true
+  frontendBaseUrl: ${APP_FRONTEND_BASE_URL:http://localhost:5173}
 
 management:
   health:

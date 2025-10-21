@@ -1,6 +1,7 @@
 package com.blog.api.service.impl;
 
 import com.blog.api.service.interfaces.EmailService;
+import com.blog.api.config.AppProperties;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.mail.SimpleMailMessage;
@@ -13,15 +14,14 @@ import org.springframework.stereotype.Service;
 public class EmailServiceImpl implements EmailService {
 
     private final JavaMailSender mailSender;
+    private final AppProperties appProperties;
 
     @Override
     public void sendPasswordResetEmail(String to, String token) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(to);
         message.setSubject("Password Reset Request");
-        // In a real application, this URL would point to your frontend's reset password page
-        // and include the token as a query parameter.
-        String resetUrl = "http://localhost:5173/reset-password?token=" + token;
+        String resetUrl = appProperties.getFrontendBaseUrl() + "/reset-password?token=" + token;
         message.setText("To reset your password, click the link below:\n" + resetUrl);
 
         try {
